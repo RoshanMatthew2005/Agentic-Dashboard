@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker compose up -d)",
+      "Bash(/c/Users/tempo/GitFiles/MULTI-AGENT-CUSTOM-DASHBOARD/venv/Scripts/python.exe -m backend.db.seeds.seed_risk)",
+      "Bash(docker compose -f /c/Users/tempo/GitFiles/MULTI-AGENT-CUSTOM-DASHBOARD/docker-compose.yml ps)",
+      "Bash(/c/Users/tempo/GitFiles/MULTI-AGENT-CUSTOM-DASHBOARD/venv/Scripts/pip.exe show bcrypt)",
+      "Bash(/c/Users/tempo/GitFiles/MULTI-AGENT-CUSTOM-DASHBOARD/venv/Scripts/pip.exe install bcrypt)",
+      "Bash(/c/Users/tempo/GitFiles/MULTI-AGENT-CUSTOM-DASHBOARD/venv/Scripts/python.exe -m backend.db.seeds.seed_leads)",
+      "Bash(.venv/Scripts/pip.exe install:*)",
+      "Bash(.venv/Scripts/python.exe -c \"from backend.main import app; print\\(''import OK''\\); print\\(''title:'', app.title\\)\")"
+    ]
+  }
+}

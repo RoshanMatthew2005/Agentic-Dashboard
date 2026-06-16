@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* Custom theme tokens for the Loan Intelligence Platform */
+@theme {
+  /* Brand colors */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+
+  /* Severity colors (for insight cards) */
+  --color-severity-positive: #10b981;
+  --color-severity-negative: #ef4444;
+  --color-severity-neutral: #6b7280;
+  --color-severity-warning: #f59e0b;
+
+  /* Sidebar width */
+  --width-sidebar: 280px;
+
+  /* Font family */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Base styles */
+@layer base {
+  body {
+    @apply text-gray-900 antialiased;
+    font-family: var(--font-sans);
+    background-color: #f9fafb;
+    background-image:
+      radial-gradient(ellipse 120% 80% at 100% 0%, rgb(196 181 253 / 0.12), transparent 50%),
+      radial-gradient(ellipse 100% 60% at 0% 0%, rgb(147 197 253 / 0.18), transparent 45%);
+    background-attachment: fixed;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400;
+  }
+}
+
+/* Chart color variables — mirrors CHART_COLORS in colors.ts */
+:root {
+  --chart-0: #3B82F6;
+  --chart-1: #10B981;
+  --chart-2: #F59E0B;
+  --chart-3: #EF4444;
+  --chart-4: #8B5CF6;
+  --chart-5: #EC4899;
+  --chart-6: #06B6D4;
+  --chart-7: #84CC16;
+}
+
+/* Shimmer animation for progress bar first-step indeterminate effect */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+/* Fade-in animation for result reveal */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .animate-shimmer {
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.3s ease-out both;
+  }
+}
